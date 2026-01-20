@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Disclaimer - The Law Blog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h1 class="mb-4">
+                <i class="fas fa-exclamation-triangle text-warning"></i> Disclaimer
+            </h1>
+
+            <div class="alert alert-warning border-0 bg-light p-4">
+                <h5 class="alert-heading">
+                    <i class="fas fa-info-circle"></i> Important Notice
+                </h5>
+                <p class="mb-0">
+                    Please read this disclaimer carefully before accessing and using The Law Blog website.
+                </p>
+            </div>
+
+            <!-- Section 1 -->
+            <section class="mb-5">
+                <h3 class="mb-3">1. Educational Purpose</h3>
+                <p>
+                    The content published on this website is for <strong>educational and informational purposes only</strong> 
+                    and does <strong>NOT constitute legal advice</strong>. The information provided is general in nature and 
+                    should not be treated as a substitute for professional legal advice.
+                </p>
+            </section>
+
+            <!-- Section 2 -->
+            <section class="mb-5">
+                <h3 class="mb-3">2. No Attorney-Client Relationship</h3>
+                <p>
+                    By accessing and using this website, you acknowledge that no attorney-client relationship is created 
+                    between you and The Law Blog, its authors, editors, or contributors. The website operates on a 
+                    non-professional basis for informational purposes only.
+                </p>
+            </section>
+
+            <!-- Section 3 -->
+            <section class="mb-5">
+                <h3 class="mb-3">3. Professional Legal Advice</h3>
+                <p>
+                    If you require legal advice related to any specific matter, you must consult with a qualified and 
+                    licensed attorney in your jurisdiction. Do not rely solely on information from this website for legal decisions.
+                </p>
+            </section>
+
+            <!-- Section 4 -->
+            <section class="mb-5">
+                <h3 class="mb-3">4. Accuracy of Information</h3>
+                <p>
+                    While we make every effort to ensure the accuracy and completeness of the information provided on this website, 
+                    we do not guarantee that all information is accurate, complete, or up-to-date. Laws change frequently, and 
+                    judicial interpretations may vary.
+                </p>
+                <p>
+                    <strong>The Law Blog is not responsible for:</strong>
+                </p>
+                <ul>
+                    <li>Any errors or omissions in the content</li>
+                    <li>Outdated information that may no longer be accurate</li>
+                    <li>Changes in law after the publication date</li>
+                    <li>Misinterpretation of legal concepts by readers</li>
+                </ul>
+            </section>
+
+            <!-- Section 5 -->
+            <section class="mb-5">
+                <h3 class="mb-3">5. Limitation of Liability</h3>
+                <p>
+                    The Law Blog and its authors shall not be liable for any damages, losses, or consequences arising from:
+                </p>
+                <ul>
+                    <li>Use of information from this website</li>
+                    <li>Reliance on content without consulting a legal professional</li>
+                    <li>Technical errors or website malfunctions</li>
+                    <li>Unauthorized access or data breaches</li>
+                    <li>Any third-party content or linked websites</li>
+                </ul>
+            </section>
+
+            <!-- Section 6 -->
+            <section class="mb-5">
+                <h3 class="mb-3">6. Third-Party Links</h3>
+                <p>
+                    This website may contain links to third-party websites and resources. The Law Blog is not responsible for 
+                    the content, accuracy, or practices of external websites. Your use of third-party websites is at your own risk 
+                    and subject to their terms and conditions.
+                </p>
+            </section>
+
+            <!-- Section 7 -->
+            <section class="mb-5">
+                <h3 class="mb-3">7. User Conduct</h3>
+                <p>
+                    By using this website, you agree to:
+                </p>
+                <ul>
+                    <li>Not use the content for illegal purposes</li>
+                    <li>Not reproduce or distribute content without permission</li>
+                    <li>Not attempt to harm or disrupt website functionality</li>
+                    <li>Respect intellectual property rights</li>
+                </ul>
+            </section>
+
+            <!-- Section 8 -->
+            <section class="mb-5">
+                <h3 class="mb-3">8. Changes to Disclaimer</h3>
+                <p>
+                    The Law Blog reserves the right to modify this disclaimer at any time. Changes will be effective immediately 
+                    upon posting to the website. Your continued use of the website constitutes acceptance of any changes.
+                </p>
+            </section>
+
+            <!-- Section 9 -->
+            <section class="mb-5">
+                <h3 class="mb-3">9. Governing Law</h3>
+                <p>
+                    This disclaimer shall be governed by and construed in accordance with the laws of India. Any disputes arising 
+                    from the use of this website shall be subject to the jurisdiction of Indian courts.
+                </p>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="mb-5">
+                <h3 class="mb-3">10. Contact Us</h3>
+                <p>
+                    If you have any questions regarding this disclaimer, please contact us at:
+                </p>
+                <div class="card border-0 bg-light p-4">
+                    <p class="mb-1"><strong>Email:</strong> info@thelawblog.com</p>
+                    <p class="mb-0"><strong>Address:</strong> The Law Blog, India</p>
+                </div>
+            </section>
+
+            <!-- Acceptance -->
+            <div class="alert alert-info border-0">
+                <h5>Acknowledgment</h5>
+                <p class="mb-0">
+                    By accessing and using The Law Blog, you acknowledge that you have read, understood, and agree to be bound 
+                    by this disclaimer in its entirety.
+                </p>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Quick Links</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <a href="{% url 'blog:home' %}" class="text-decoration-none">
+                                <i class="fas fa-home"></i> Home
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="{% url 'blog:about' %}" class="text-decoration-none">
+                                <i class="fas fa-info-circle"></i> About Us
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="{% url 'blog:write_for_us' %}" class="text-decoration-none">
+                                <i class="fas fa-pen"></i> Write for Us
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="{% url 'blog:search' %}" class="text-decoration-none">
+                                <i class="fas fa-search"></i> Search Articles
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

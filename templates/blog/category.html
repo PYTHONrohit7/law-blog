@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} - The Law Blog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Category Header -->
+    <div class="mb-5">
+        <h1 style="color: {{ category.color }};">
+            <i class="fas fa-{{ category.icon }}"></i> {{ category.name }}
+        </h1>
+        <p class="lead text-muted">{{ category.description }}</p>
+        <p class="text-muted">{{ page_obj.paginator.count }} articles in this category</p>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="row g-4 mb-5">
+        {% for post in posts %}
+        <div class="col-lg-6">
+            <article class="card h-100 border-0 shadow-sm hover-shadow">
+                <div class="row g-0">
+                    {% if post.featured_image %}
+                    <div class="col-md-4">
+                        <img src="{{ post.featured_image.url }}" class="img-fluid rounded-start" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                    {% else %}
+                    <div class="col-md-12">
+                    {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="{{ post.get_absolute_url }}" class="text-decoration-none">{{ post.title }}</a>
+                            </h5>
+                            <p class="card-text text-muted small">{{ post.excerpt|truncatewords:20 }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-user"></i> {{ post.author.get_full_name|default:post.author.username }}
+                                </small>
+                                <small class="text-muted">{{ post.published_at|date:"M d, Y" }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <nav class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1">First</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            </li>
+            {% endif %}
+            
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endif %}
+            {% endfor %}
+            
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

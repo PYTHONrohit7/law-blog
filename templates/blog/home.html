@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}The Law Blog - Legal Articles & Analysis{% endblock %}
+{% block description %}Explore comprehensive legal articles, case analyses, opinions, and research on various legal topics.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-light py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-4 fw-bold mb-3">Welcome to The Law Blog</h1>
+                <p class="lead text-muted mb-4">Discover in-depth legal insights, case analyses, and research from leading legal professionals.</p>
+                <form method="GET" action="{% url 'blog:search' %}" class="d-flex gap-2">
+                    <input type="text" name="q" class="form-control form-control-lg" placeholder="Search articles..." required>
+                    <button type="submit" class="btn btn-primary btn-lg">Search</button>
+                </form>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="fas fa-scales text-primary" style="font-size: 100px; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Posts -->
+{% if featured_posts %}
+<section class="featured-section mb-5">
+    <div class="container">
+        <h2 class="mb-4"><i class="fas fa-star text-warning"></i> Featured Articles</h2>
+        <div class="row g-4">
+            {% for post in featured_posts %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0 hover-shadow">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <div class="card-img-top bg-secondary" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-image text-white" style="font-size: 40px;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ post.category.name }}</span>
+                        <h5 class="card-title"><a href="{{ post.get_absolute_url }}" class="text-decoration-none">{{ post.title }}</a></h5>
+                        <p class="card-text text-muted small">{{ post.excerpt|truncatewords:20 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted"><i class="fas fa-user"></i> {{ post.author.get_full_name|default:post.author.username }}</small>
+                            <small class="text-muted"><i class="fas fa-calendar"></i> {{ post.published_at|date:"M d, Y" }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Recent Articles -->
+<section class="recent-section">
+    <div class="container">
+        <h2 class="mb-4"><i class="fas fa-newspaper"></i> Recent Articles</h2>
+        <div class="row g-4">
+            {% for post in posts %}
+            <div class="col-lg-6 mb-4">
+                <article class="card h-100 border-0 shadow-sm hover-shadow">
+                    <div class="row g-0">
+                        {% if post.featured_image %}
+                        <div class="col-md-4">
+                            <img src="{{ post.featured_image.url }}" class="img-fluid rounded-start" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                        </div>
+                        <div class="col-md-8">
+                        {% else %}
+                        <div class="col-md-12">
+                        {% endif %}
+                            <div class="card-body">
+                                <span class="badge bg-info mb-2">{{ post.category.name }}</span>
+                                <h4 class="card-title"><a href="{{ post.get_absolute_url }}" class="text-decoration-none">{{ post.title }}</a></h4>
+                                <p class="card-text text-muted">{{ post.excerpt }}</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <small class="text-muted"><i class="fas fa-user"></i> <a href="{% url 'blog:author_profile' post.author.username %}" class="text-decoration-none">{{ post.author.get_full_name|default:post.author.username }}</a></small>
+                                        <small class="text-muted ms-3"><i class="fas fa-calendar"></i> {{ post.published_at|date:"M d, Y" }}</small>
+                                    </div>
+                                    <small class="text-muted"><i class="fas fa-eye"></i> {{ post.views_count }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1">First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                    {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

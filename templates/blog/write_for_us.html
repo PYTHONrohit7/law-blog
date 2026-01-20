@@ -1,0 +1,426 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Write for Us - The Law Blog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h1 class="mb-4">
+                <i class="fas fa-pen"></i> Write for Us
+            </h1>
+
+            <!-- Introduction -->
+            <section class="mb-5">
+                <p class="lead">
+                    We are always looking for passionate writers, researchers, and legal experts to contribute quality content 
+                    to The Law Blog. If you have insights on Indian law, constitutional matters, or judicial developments, 
+                    we'd love to hear from you!
+                </p>
+            </section>
+
+            <!-- Why Write for Us -->
+            <section class="mb-5">
+                <h3 class="mb-3"><i class="fas fa-star text-warning"></i> Why Write for Us?</h3>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light p-4">
+                            <h5><i class="fas fa-globe text-primary"></i> Wide Audience</h5>
+                            <p class="text-muted small">Reach law students, professionals, researchers, and the general public</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light p-4">
+                            <h5><i class="fas fa-users text-primary"></i> Build Authority</h5>
+                            <p class="text-muted small">Establish yourself as a thought leader in legal writing</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light p-4">
+                            <h5><i class="fas fa-link text-primary"></i> Backlinks & SEO</h5>
+                            <p class="text-muted small">Get credit with your bio and links to your profile</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light p-4">
+                            <h5><i class="fas fa-book text-primary"></i> Share Knowledge</h5>
+                            <p class="text-muted small">Help spread legal awareness and education</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eligibility -->
+            <section class="mb-5">
+                <h3 class="mb-3"><i class="fas fa-check-circle text-success"></i> Who Can Write?</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item border-0">
+                        <i class="fas fa-checkmark text-success"></i> Law Students (any year)
+                    </li>
+                    <li class="list-group-item border-0">
+                        <i class="fas fa-checkmark text-success"></i> Law Graduates & Practitioners
+                    </li>
+                    <li class="list-group-item border-0">
+                        <i class="fas fa-checkmark text-success"></i> Academic Researchers
+                    </li>
+                    <li class="list-group-item border-0">
+                        <i class="fas fa-checkmark text-success"></i> Legal Writers & Journalists
+                    </li>
+                    <li class="list-group-item border-0">
+                        <i class="fas fa-checkmark text-success"></i> Anyone with expertise in Indian Law
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Content Categories -->
+            <section class="mb-5">
+                <h3 class="mb-3"><i class="fas fa-list text-info"></i> Preferred Content Categories</h3>
+                <p>We accept articles on the following topics:</p>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card border-left border-primary">
+                            <div class="card-body">
+                                <h6>Constitutional Law</h6>
+                                <p class="small text-muted">Articles on constitutional provisions, amendments, and interpretations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-left border-primary">
+                            <div class="card-body">
+                                <h6>Fundamental Rights</h6>
+                                <p class="small text-muted">Analysis of Articles 12-35 and judicial interpretations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-left border-primary">
+                            <div class="card-body">
+                                <h6>Directive Principles</h6>
+                                <p class="small text-muted">Articles 36-51 and their implementation</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-left border-primary">
+                            <div class="card-body">
+                                <h6>Judiciary & Courts</h6>
+                                <p class="small text-muted">Court systems, jurisdiction, and landmark judgments</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-left border-primary">
+                            <div class="card-body">
+                                <h6>Union & State Relations</h6>
+                                <p class="small text-muted">Federalism and division of powers</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-left border-primary">
+                            <div class="card-body">
+                                <h6>Current Developments</h6>
+                                <p class="small text-muted">Recent amendments, bills, and legal news analysis</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Article Guidelines -->
+            <section class="mb-5">
+                <h3 class="mb-3"><i class="fas fa-file-lines text-secondary"></i> Article Guidelines</h3>
+                
+                <div class="accordion" id="guidelinesAccordion">
+                    <!-- Length -->
+                    <div class="accordion-item border-0 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLength">
+                                <strong>Length & Format</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseLength" class="accordion-collapse collapse show" data-bs-parent="#guidelinesAccordion">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li><strong>Minimum Length:</strong> 1,500 words</li>
+                                    <li><strong>Maximum Length:</strong> 5,000 words</li>
+                                    <li><strong>Format:</strong> Plain text or Word (.docx, .doc)</li>
+                                    <li><strong>Structure:</strong> Title, Introduction, Body (with headings), Conclusion, References</li>
+                                    <li><strong>Language:</strong> English (British or American, but consistent)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Citation -->
+                    <div class="accordion-item border-0 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCitation">
+                                <strong>Citation Style</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseCitation" class="accordion-collapse collapse" data-bs-parent="#guidelinesAccordion">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li><strong>Style:</strong> Indian Legal Citation (Bluebook adapted for India)</li>
+                                    <li><strong>Footnotes:</strong> Comprehensive footnotes/endnotes required</li>
+                                    <li><strong>Examples:</strong>
+                                        <ul>
+                                            <li>Constitution Article: <em>Constitution of India, art. 21</em></li>
+                                            <li>Case Citation: <em>Menaka Gandhi v. Union of India, AIR 1978 SC 597</em></li>
+                                            <li>Books: <em>D.D. Basu, Introduction to the Constitution of India (2024)</em></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quality Standards -->
+                    <div class="accordion-item border-0 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQuality">
+                                <strong>Quality Standards</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseQuality" class="accordion-collapse collapse" data-bs-parent="#guidelinesAccordion">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li>Original content (not published elsewhere)</li>
+                                    <li>Well-researched and factually accurate</li>
+                                    <li>Clear, engaging, and easy to understand</li>
+                                    <li>Free from grammatical errors and typos</li>
+                                    <li>Properly cited and referenced</li>
+                                    <li>Neutral and unbiased perspective</li>
+                                    <li>No promotional or advertising content</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What Not To Do -->
+                    <div class="accordion-item border-0">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNot">
+                                <strong>What Not To Do</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseNot" class="accordion-collapse collapse" data-bs-parent="#guidelinesAccordion">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li>❌ Plagiarized or copied content</li>
+                                    <li>❌ Unoriginal or previously published articles</li>
+                                    <li>❌ Poorly researched or inaccurate information</li>
+                                    <li>❌ Promotional or commercial content</li>
+                                    <li>❌ Defamatory or offensive language</li>
+                                    <li>❌ Articles without proper citations</li>
+                                    <li>❌ Opinion pieces presented as facts</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Review Process -->
+            <section class="mb-5">
+                <h3 class="mb-3"><i class="fas fa-cogs text-info"></i> Review & Approval Process</h3>
+                <div class="timeline">
+                    <div class="timeline-item mb-4">
+                        <div class="d-flex">
+                            <div class="timeline-marker bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; min-width: 40px;">1</div>
+                            <div class="ms-3">
+                                <h6>Submission</h6>
+                                <p class="text-muted small">Submit your article via email with author details</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item mb-4">
+                        <div class="d-flex">
+                            <div class="timeline-marker bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; min-width: 40px;">2</div>
+                            <div class="ms-3">
+                                <h6>Initial Review</h6>
+                                <p class="text-muted small">We check for plagiarism and basic compliance (3-5 days)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item mb-4">
+                        <div class="d-flex">
+                            <div class="timeline-marker bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; min-width: 40px;">3</div>
+                            <div class="ms-3">
+                                <h6>Expert Review</h6>
+                                <p class="text-muted small">Legal experts review content for accuracy (5-10 days)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item mb-4">
+                        <div class="d-flex">
+                            <div class="timeline-marker bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; min-width: 40px;">4</div>
+                            <div class="ms-3">
+                                <h6>Feedback & Revision</h6>
+                                <p class="text-muted small">We may request revisions or clarifications</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="d-flex">
+                            <div class="timeline-marker bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; min-width: 40px;"><i class="fas fa-check"></i></div>
+                            <div class="ms-3">
+                                <h6>Publication</h6>
+                                <p class="text-muted small">Article is published and promoted across platforms</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Author Benefits -->
+            <section class="mb-5">
+                <h3 class="mb-3"><i class="fas fa-gift text-success"></i> Author Benefits</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item border-0">
+                        <strong>Author Bio:</strong> Your name, credentials, and bio with links
+                    </li>
+                    <li class="list-group-item border-0">
+                        <strong>Author Profile Page:</strong> A dedicated page listing all your articles
+                    </li>
+                    <li class="list-group-item border-0">
+                        <strong>Social Media Promotion:</strong> Your article shared on our social channels
+                    </li>
+                    <li class="list-group-item border-0">
+                        <strong>Backlinks:</strong> SEO benefits from publication on our authority website
+                    </li>
+                    <li class="list-group-item border-0">
+                        <strong>Newsletter Feature:</strong> Top articles featured in our weekly newsletter
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Submission Form -->
+            <section class="mb-5">
+                <h3 class="mb-3"><i class="fas fa-envelope text-info"></i> Submit Your Article</h3>
+                <p>Interested in writing for us? Send your article to:</p>
+                <div class="card border-0 bg-light p-4">
+                    <p class="mb-2"><strong>Email:</strong> <a href="mailto:submissions@thelawblog.com">submissions@thelawblog.com</a></p>
+                    <p class="mb-2"><strong>Subject Line:</strong> Article Submission: [Your Article Title]</p>
+                    <p class="mb-0"><strong>Include with your submission:</strong></p>
+                    <ul class="mt-2">
+                        <li>Your full name and credentials</li>
+                        <li>Your brief bio (100-150 words)</li>
+                        <li>Your email and contact number</li>
+                        <li>Your article (in .doc, .docx, or plain text)</li>
+                        <li>List of references/sources</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="mb-5">
+                <h3 class="mb-3"><i class="fas fa-question-circle text-warning"></i> Frequently Asked Questions</h3>
+                
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item border-0 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                Do you pay for articles?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Currently, we do not offer monetary compensation. However, we provide excellent exposure, author profiles, and SEO benefits. We're exploring compensation options for our top contributors in the future.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item border-0 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                How long does the review process take?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Typically 2-3 weeks from submission. Initial screening takes 3-5 days, expert review takes 5-10 days, and revisions (if any) take another few days.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item border-0 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Can I republish the article elsewhere after publication?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                The article should be original to The Law Blog for at least 30 days. After that, you may republish it on your own platform with proper attribution and a link back to our website.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item border-0">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                What if my article is rejected?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We provide detailed feedback explaining why the article was not accepted. You can revise and resubmit, or ask for guidance on improvements.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact CTA -->
+            <div class="alert alert-success border-0">
+                <h5><i class="fas fa-lightbulb"></i> Ready to Share Your Insights?</h5>
+                <p class="mb-0">
+                    Don't hesitate to reach out with your ideas! Email us at 
+                    <strong><a href="mailto:submissions@thelawblog.com">submissions@thelawblog.com</a></strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Quick Info</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="mb-3">Article Requirements</h6>
+                    <ul class="small list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> 1,500-5,000 words</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Well-researched</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Proper citations</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Original content</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Legal expertise</li>
+                    </ul>
+
+                    <hr>
+
+                    <h6 class="mb-3">Submit To</h6>
+                    <p class="small text-muted mb-0">
+                        <strong>submissions@thelawblog.com</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Questions?</h5>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted">
+                        If you have any questions about the writing process or our guidelines, feel free to reach out to us.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

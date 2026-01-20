@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Upgrade Request Status - The Law Blog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            {% if upgrade_request %}
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="mb-4">Author Upgrade Request Status</h2>
+
+                    {% if upgrade_request.status == 'pending' %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-hourglass"></i> Your request is pending review by our admin team. 
+                        We'll notify you once it's approved or rejected.
+                    </div>
+                    {% elif upgrade_request.status == 'approved' %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> Congratulations! Your author request has been approved. 
+                        You can now <a href="{% url 'blog:create_post' %}">write and publish articles</a>.
+                    </div>
+                    {% elif upgrade_request.status == 'rejected' %}
+                    <div class="alert alert-danger">
+                        <i class="fas fa-times-circle"></i> Your request was rejected.
+                    </div>
+                    {% if upgrade_request.admin_notes %}
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5>Admin Notes:</h5>
+                            <p>{{ upgrade_request.admin_notes }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endif %}
+
+                    <div class="mt-4">
+                        <table class="table">
+                            <tr>
+                                <th>Status</th>
+                                <td>
+                                    {% if upgrade_request.status == 'pending' %}
+                                    <span class="badge bg-warning">Pending</span>
+                                    {% elif upgrade_request.status == 'approved' %}
+                                    <span class="badge bg-success">Approved</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Submitted</th>
+                                <td>{{ upgrade_request.created_at|date:"M d, Y H:i" }}</td>
+                            </tr>
+                            {% if upgrade_request.reviewed_at %}
+                            <tr>
+                                <th>Reviewed</th>
+                                <td>{{ upgrade_request.reviewed_at|date:"M d, Y H:i" }}</td>
+                            </tr>
+                            {% endif %}
+                        </table>
+                    </div>
+
+                    <a href="{% url 'blog:home' %}" class="btn btn-primary">Back to Home</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <p>You don't have a pending upgrade request.</p>
+                <a href="{% url 'users:request_author' %}" class="btn btn-primary">Request Author Access</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

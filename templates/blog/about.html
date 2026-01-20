@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - The Law Blog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-md-12 text-center">
+            <h1 class="mb-3">About Us</h1>
+            <p class="lead text-muted">Simplifying Law for Students & Citizens</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-md-8">
+            <!-- Mission Section -->
+            <section class="mb-5">
+                <h2 class="mb-3"><i class="fas fa-bullseye text-primary"></i> Our Mission</h2>
+                <p>
+                    This platform aims to explain Indian law in a simple, structured, and research-oriented manner, 
+                    primarily based on the Constitution of India and judicial interpretations. We believe that understanding 
+                    law should not be complicated, and everyone deserves access to clear, accurate legal information.
+                </p>
+            </section>
+
+            <!-- About Content -->
+            <section class="mb-5">
+                <h2 class="mb-3"><i class="fas fa-info-circle text-primary"></i> About The Law Blog</h2>
+                <p>
+                    The Law Blog is a dedicated platform for law students, legal professionals, researchers, academicians, 
+                    and the general public interested in law and society. We focus on making complex legal concepts accessible 
+                    and understandable.
+                </p>
+                <p>
+                    Our content is grounded in authoritative sources and provides comprehensive coverage of Indian constitutional law, 
+                    fundamental rights, judicial precedents, and current legal developments.
+                </p>
+            </section>
+
+            <!-- Sources Section -->
+            <section class="mb-5">
+                <h2 class="mb-3"><i class="fas fa-book text-primary"></i> Our Sources</h2>
+                <div class="card border-0 bg-light p-4">
+                    <h5 class="mb-3">Primary Sources</h5>
+                    <ul class="mb-4">
+                        <li>The Constitution of India (As on Latest Amendment)</li>
+                        <li>Government of India Official Publications</li>
+                        <li>Acts and Legislations</li>
+                    </ul>
+
+                    <h5 class="mb-3">Secondary Sources</h5>
+                    <ul>
+                        <li>Supreme Court & High Court Judgments</li>
+                        <li>Law Commission Reports</li>
+                        <li>Government Notifications</li>
+                        <li>Reputed Law Portals (SCC, LiveLaw, Bar & Bench, PRS India)</li>
+                        <li>Academic Research Materials</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Editorial Policy -->
+            <section class="mb-5">
+                <h2 class="mb-3"><i class="fas fa-gavel text-primary"></i> Editorial Policy</h2>
+                <p>
+                    We maintain the highest standards of accuracy and neutrality in all our publications. Our content is:
+                </p>
+                <ul>
+                    <li><strong>Accurate:</strong> Based on official sources and verified judicial interpretations</li>
+                    <li><strong>Neutral:</strong> Presenting balanced perspectives on legal issues</li>
+                    <li><strong>Updated:</strong> Reflecting the latest amendments and judgments</li>
+                    <li><strong>Accessible:</strong> Written in clear language for diverse audiences</li>
+                    <li><strong>Well-Cited:</strong> All claims are properly referenced</li>
+                </ul>
+            </section>
+
+            <!-- Target Audience -->
+            <section class="mb-5">
+                <h2 class="mb-3"><i class="fas fa-users text-primary"></i> Who We Serve</h2>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light p-4 text-center">
+                            <h5 class="mb-2">Law Students</h5>
+                            <p class="text-muted small">Comprehensive study materials and case analysis</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light p-4 text-center">
+                            <h5 class="mb-2">Legal Professionals</h5>
+                            <p class="text-muted small">Latest judgments and legal developments</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light p-4 text-center">
+                            <h5 class="mb-2">Researchers</h5>
+                            <p class="text-muted small">In-depth analysis and academic insights</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light p-4 text-center">
+                            <h5 class="mb-2">General Public</h5>
+                            <p class="text-muted small">Understanding law in simple terms</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Quick Links</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <a href="{% url 'blog:home' %}" class="text-decoration-none">
+                                <i class="fas fa-home"></i> Home
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="{% url 'blog:search' %}" class="text-decoration-none">
+                                <i class="fas fa-search"></i> Search Articles
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="{% url 'blog:disclaimer' %}" class="text-decoration-none">
+                                <i class="fas fa-exclamation-triangle"></i> Disclaimer
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="{% url 'blog:write_for_us' %}" class="text-decoration-none">
+                                <i class="fas fa-pen"></i> Write for Us
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Subscribe</h5>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted">Get the latest articles delivered to your inbox.</p>
+                    <form id="newsletter-form" class="d-flex flex-column gap-2">
+                        {% csrf_token %}
+                        <input type="email" class="form-control form-control-sm" placeholder="Your email" id="newsletter-email" required>
+                        <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
